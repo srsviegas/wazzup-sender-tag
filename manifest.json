@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Reflexa - Wazzup Sender Tag",
+    "version": "1.0.0",
+    "description": "Enhances Wazzup's WhatsApp integration in Pipedrive by automatically adding the sender's name to outgoing messages",
+    "permissions": ["scripting", "activeTab", "storage"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*.pipedrive.com/*"],
+            "js": ["content.js"],
+            "all_frames": true
+        },
+        {
+            "matches": ["*://*.wazzup24.com/*"],
+            "js": ["content.js"],
+            "all_frames": true
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": "icons/default.png"
+    }
+}

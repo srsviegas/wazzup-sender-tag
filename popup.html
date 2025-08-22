@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            background-color: #4cb0a5;
+            width: 320px;
+        }
+        p {
+            margin: 0;
+        }
+        strong {
+            color: #444444;
+        }
+        .header {
+            background-color: #4cb0a5;
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+        }
+        .title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .subtitle {
+            font-size: 14px;
+        }
+        .content {
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .name-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            max-width: 100%;
+        }
+        .name-label {
+            font-weight: bold;
+            color: #444444;
+        }
+        .name-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #c5cccf;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fafbfc;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .name-input:focus {
+            border-color: #4cb0a5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(76, 176, 165, 0.1);
+        }
+        .name-input::placeholder {
+            color: rgb(143, 155, 163);
+        }
+        .name-button {
+            flex: 1;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            outline: none;
+            background: #4cb0a5;
+            color: white;
+            margin-top: 10px;
+            transition: transform 0.1s ease, background 0.1s ease, box-shadow 0.1s ease;
+        }
+        .name-button:hover {
+            transform: translateY(-2px);
+            background: #55cabd;
+            box-shadow: 0 6px 20px rgba(76, 176, 165, 0.4);
+        }
+
+        .name-button:active {
+            background: #4cb0a5;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">Wazzup Sender Name</div>
+        <div class="subtitle">Reflexa Persianas</div>
+    </div>
+
+    <div class="content">
+        <p>Extensão que adiciona o nome do remetente às mensagens do <strong>Wazzup</strong> no <strong>Pipedrive</strong>.</p>
+
+        <div class="name-form">
+            <label class="name-label">Nome do Remetente:</label>
+            <input class="name-input" type="text" id="nameInput" placeholder="Digite seu nome...">
+            <button class="name-button" id="saveButton">Salvar</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
