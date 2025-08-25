@@ -1,7 +1,7 @@
 function loadSavedName() {
-    chrome?.storage?.local?.get(['wazzup24_sender_name'], (result) => {
-        if (result.wazzup24_sender_name) {
-            document.getElementById('nameInput').value = result?.wazzup24_sender_name;
+    chrome?.storage?.local?.get(['wazzup_signature_name'], (result) => {
+        if (result.wazzup_signature_name) {
+            document.getElementById('nameInput').value = result?.wazzup_signature_name;
         }
     });
 }
@@ -9,7 +9,7 @@ function loadSavedName() {
 function saveName() {
     const name = document.getElementById('nameInput').value.trim();
 
-    chrome?.storage?.local?.set({ 'wazzup24_sender_name': name }, () => {
+    chrome?.storage?.local?.set({ 'wazzup_signature_name': name }, () => {
         if (chrome?.runtime?.lastError) {
             console.error('Error saving name:', chrome.runtime.lastError);
         } else {

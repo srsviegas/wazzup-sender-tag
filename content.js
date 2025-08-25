@@ -1,7 +1,7 @@
 async function senderName() {
     return new Promise((resolve) => {
-        chrome?.storage?.local?.get(['wazzup24_sender_name'], (result) => {
-            const senderName = result?.wazzup24_sender_name;
+        chrome?.storage?.local?.get(['wazzup_signature_name'], (result) => {
+            const senderName = result?.wazzup_signature_name;
             resolve(senderName);
         });
     });
@@ -127,7 +127,7 @@ function waitForInput() {
             setExtensionIconActive();
 
             chrome?.storage?.onChanged.addListener((changes, area) => {
-                if (area === 'local' && 'wazzup24_sender_name' in changes) {
+                if (area === 'local' && 'wazzup_signature_name' in changes) {
                     updateLoadedIndicator(input);
                 }
             });
