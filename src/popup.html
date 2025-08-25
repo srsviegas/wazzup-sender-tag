@@ -34,7 +34,7 @@
             background-color: #f4f4f4;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 1rem;
             padding: 16px;
             border-radius: 16px 16px 0 0;
         }
@@ -43,7 +43,6 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-top: 12px;
             max-width: 100%;
         }
         .name-label {
@@ -82,7 +81,6 @@
             outline: none;
             background: #4cb0a5;
             color: white;
-            margin-top: 10px;
             transition: transform 0.1s ease, background 0.1s ease, box-shadow 0.1s ease;
         }
         .name-button:hover {
@@ -90,10 +88,23 @@
             background: #55cabd;
             box-shadow: 0 6px 20px rgba(76, 176, 165, 0.4);
         }
-
         .name-button:active {
             background: #4cb0a5;
             transform: translateY(0);
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            margin-left: 8px;
+            gap: 8px;
+            color: #444444;
+        }
+        .info-icon {
+            font-size: 18px;
+        }
+        .info-text {
+            font-size: 13px;
         }
     </style>
 </head>
@@ -111,6 +122,11 @@
             <label class="name-label">Nome do Remetente:</label>
             <input class="name-input" type="text" id="nameInput" placeholder="Digite seu nome...">
             <button class="name-button" id="saveButton">Salvar</button>
+        </div>
+
+        <div class="info">
+            <span class="info-icon">&#x1F6C8;</span>
+            <span class="info-text" id="info">Nenhum chat ativo encontrado.</span>
         </div>
     </div>
 

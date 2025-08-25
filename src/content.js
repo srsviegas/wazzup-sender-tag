@@ -115,6 +115,12 @@ function setExtensionIconActive() {
     });
 }
 
+function increaseActiveChats() {
+    chrome.runtime.sendMessage({
+        action: "increaseActiveChats"
+    });
+}
+
 function waitForInput() {
     const input = document.querySelector(".chat-input-text");
 
@@ -125,6 +131,7 @@ function waitForInput() {
 
             updateLoadedIndicator(input);
             setExtensionIconActive();
+            increaseActiveChats();
 
             chrome?.storage?.onChanged.addListener((changes, area) => {
                 if (area === 'local' && 'wazzup_signature_name' in changes) {
