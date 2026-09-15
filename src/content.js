@@ -7,6 +7,11 @@ const Fields = {
     LEADS: { 
         type: "leads", 
         selector: ".public-DraftEditor-content[contenteditable='true']" 
+    },
+    SALES_INBOX: {
+        type: "sales_inbox",
+        pathPattern: /^\/sales-inbox\/whatsapp/,
+        selector: "textarea[placeholder*='Responder como'], textarea[placeholder*='Reply as'], textarea[placeholder*='Responder'], textarea[placeholder*='Reply']"
     }
 }
 
@@ -51,6 +56,32 @@ function triggerInputUpdate(input, newMessage) {
         inputType: 'insertText',
         data: newMessage 
     }));
+}
+
+function setNativeTextareaValue(input, value) {
+    const valueSetter = Object.getOwnPropertyDescriptor(input, 'value')?.set;
+    const prototype = Object.getPrototypeOf(input);
+    const prototypeValueSetter = Object.getOwnPropertyDescriptor(prototype, 'value')?.set;
+    
+    if (prototypeValueSetter && valueSetter !== prototypeValueSetter) {
+        prototypeValueSetter.call(input, value);
+    } else if (valueSetter) {
+        valueSetter.call(input, value);
+    } else {
+        input.value = value;
+    }
+    
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function updateTextareaValue(input, newMessage) {
+    input.focus();
+    input.setSelectionRange(0, input.value.length);
+    const success = document.execCommand('insertText', false, newMessage);
+    if (!success || input.value !== newMessage) {
+        setNativeTextareaValue(input, newMessage);
+    }
 }
 
 function triggerEnterAfter(input, ms) {
@@ -104,7 +135,7 @@ async function injectSenderName(event) {
     }
 
     if (event.key === "Enter" && !event.shiftKey) {
-        const message = input.innerText;
+        const message = input.value !== undefined ? input.value : input.innerText;
         if (!message) {
             return;
         }
@@ -123,6 +154,8 @@ async function injectSenderName(event) {
             } else if (input.dataset.senderTagType == "leads") {
                 clearTextViaBackspace(input, message);
                 insertTextViaPaste(input, newMessage);
+            } else if (input.dataset.senderTagType == "sales_inbox") {
+                updateTextareaValue(input, newMessage);
             }
             triggerEnterAfter(input, 50);
         }
@@ -175,30 +208,35 @@ function increaseActiveChats() {
     });
 }
 
-function waitForInput({ type, selector }) {
-    const input = document.querySelector(selector);
+function waitForInput(field) {
+    const { type, selector, pathPattern } = field;
 
-    if (input) {
-        if (!input.dataset.senderTagHooked) {
-            input.addEventListener("keydown", injectSenderName, true);
-            input.dataset.senderTagHooked = "true";
-            input.dataset.senderTagType = type;
+    if (!pathPattern || pathPattern.test(window.location.pathname)) {
+        const inputs = document.querySelectorAll(selector);
 
-            updateLoadedIndicator(input);
-            setExtensionIconActive();
-            increaseActiveChats();
+        inputs.forEach(input => {
+            if (!input.dataset.senderTagHooked) {
+                input.addEventListener("keydown", injectSenderName, true);
+                input.dataset.senderTagHooked = "true";
+                input.dataset.senderTagType = type;
 
-            chrome?.storage?.onChanged.addListener((changes, area) => {
-                if (area === 'local' && LocalStorageKeys.Signature in changes) {
-                    updateLoadedIndicator(input);
-                }
-            });
-        }
+                updateLoadedIndicator(input);
+                setExtensionIconActive();
+                increaseActiveChats();
+
+                chrome?.storage?.onChanged.addListener((changes, area) => {
+                    if (area === 'local' && LocalStorageKeys.Signature in changes) {
+                        updateLoadedIndicator(input);
+                    }
+                });
+            }
+        });
     }
 
-    setTimeout(() => waitForInput({ type, selector }), 2000);
+    setTimeout(() => waitForInput(field), 2000);
 }
 
 
-waitForInput(Fields.WAZZUP);  // Wazzup Chat
-waitForInput(Fields.LEADS);  // Leads - Messages
+waitForInput(Fields.WAZZUP);       // Wazzup Chat
+waitForInput(Fields.LEADS);        // Leads - Messages
+waitForInput(Fields.SALES_INBOX);  // Sales Inbox - WhatsApp
